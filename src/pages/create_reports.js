@@ -13,106 +13,107 @@ import TableHeaderColumn from 'material-ui/lib/table/table-header-column';
 
 
 const CreateReports = React.createClass({
-  getInitialState: function() {
-    return {
-      analyses: [],
-      loaded: false,
-      has_results: true
-    }
-  },
-  componentDidMount: function() {
-    $.ajax({
-      url: 'http://0.0.0.0:5000/v1/analyses/reporting',
-      success: (data) => {
-        if(data.length > 0){
-          this.setState({
-            analyses: data,
-            loaded: true,
-            })
-        }
-        else {
-          this.setState({
-            loaded: true,
-            has_results: false
-            })
-          }
+	getInitialState: function() {
+		return {
+			analyses: [],
+			loaded: false,
+			has_results: true
+		}
+	},
+	componentDidMount: function() {
+		$.ajax({
+			url: 'http://0.0.0.0:5000/v1/analyses/reporting',
+			success: (data) => {
+				if(data.length > 0){
+					this.setState({
+						analyses: data,
+						loaded: true,
+						})
+				}
+				else {
+					this.setState({
+						loaded: true,
+						has_results: false
+						})
+					}
 
-      },
-      error: function () {
-        console.log('api error');
+			},
+			error: function () {
+				console.log('api error');
 
-      }
-      })
-  },
-  render: function(){
-    const tableElements = this.state.analyses.map((analysis, x) => {
-    let metricsState
-    let ratingsState
-    let languageState
-    if (analysis.analysis_state_report_derived_metrics_completed){
-      metricsState = <RaisedButton  label="Edit" disabled={false} secondary={true}></RaisedButton>
-    }
-    else{
-      metricsState = <p>incomplete</p>
-    }
-    if (analysis.analysis_state_report_derived_ratings_completed){
-      ratingsState = <RaisedButton  label="Edit" disabled={false} secondary={true}></RaisedButton>
-    }
-    else{
-      ratingsState = <p>incomplete</p>
-    }
-    if (analysis.analysis_state_report_derived_language_completed){
-      languageState = <RaisedButton  label="Edit" disabled={false} secondary={true}></RaisedButton>
-    }
-    else{
-      languageState = <p>incomplete</p>
-    }
+			}
+			})
+	},
+	render: function(){
+		const tableElements = this.state.analyses.map((analysis, x) => {
+		let metricsState
+		let ratingsState
+		let languageState
+		if (analysis.analysis_state_report_derived_metrics_completed){
+			metricsState = <Link to="/finalize_metrics"><RaisedButton label="Review" disabled={false} secondary={true}></RaisedButton></Link>
+		}
+		else{
+			metricsState = ''
+		}
+		if (analysis.analysis_state_report_derived_ratings_completed){
+			ratingsState = <RaisedButton label="Review" disabled={false} secondary={true}></RaisedButton>
+		}
+		else{
+			ratingsState = ''
+		}
+		if (analysis.analysis_state_report_derived_language_completed){
+			languageState = <RaisedButton label="Review" disabled={false} secondary={true}></RaisedButton>
+		}
+		else{
+			languageState = ''
+		}
 
-    return(
-        <TableRow key={x}>
-          <TableRowColumn>{analysis.analyst_edit_analyzed_entity_name}</TableRowColumn>
-          <TableRowColumn>{analysis.analysis_id}</TableRowColumn>
-          <TableRowColumn>{metricsState}</TableRowColumn>
-          <TableRowColumn>{ratingsState}</TableRowColumn>
-          <TableRowColumn>{languageState}</TableRowColumn>
-        </TableRow>
-    )
+		return(
+				<TableRow key={x}>
+					<TableRowColumn>{analysis.analyst_edit_analyzed_entity_name}</TableRowColumn>
+					<TableRowColumn>{analysis.analysis_id}</TableRowColumn>
+					<TableRowColumn>{metricsState}</TableRowColumn>
+					<TableRowColumn>{ratingsState}</TableRowColumn>
+					<TableRowColumn>{languageState}</TableRowColumn>
+					<TableRowColumn></TableRowColumn>
+				</TableRow>
+		)
 
-    }, this)
-    return(
-      <div>
-        { !this.state.loaded ?
-          <div className="container">
-            <Spinner className="spinner"  spinnerName='cube-grid'/>
-          </div>
-        :null}
-        { this.state.loaded & this.state.has_results ?
-          <Card>
-            <CardTitle title="Create Reports"/>
-            <table className="table table-bordered" style={{width: '100%'}}>
-              <thead>
-                <tr>
-                  <TableHeaderColumn>TOE</TableHeaderColumn>
-                  <TableHeaderColumn>Analysis ID</TableHeaderColumn>
-                  <TableHeaderColumn>Metrics</TableHeaderColumn>
-                  <TableHeaderColumn>Ratings</TableHeaderColumn>
-                  <TableHeaderColumn>Language</TableHeaderColumn>
-
-                </tr>
-              </thead>
-              <TableBody
-                showRowHover={false}
-                stripedRows={false}
-                displayRowCheckbox={false}
-                >
-                  { tableElements }
-              </TableBody>
-            </table>
-          </Card>
-        :null }
-      </div>
-    )
-  }
+		}, this)
+		return(
+			<div>
+				{ !this.state.loaded ?
+					<div className="container">
+						<Spinner className="spinner" spinnerName='cube-grid'/>
+					</div>
+				:null}
+				{ this.state.loaded & this.state.has_results ?
+					<Card>
+						<CardTitle title="Create Reports"/>
+						<table className="table table-bordered" style={{width: '100%'}}>
+							<thead>
+								<tr>
+									<TableHeaderColumn>TOE</TableHeaderColumn>
+									<TableHeaderColumn>Analysis ID</TableHeaderColumn>
+									<TableHeaderColumn style={{width:'170px'}}>Metrics</TableHeaderColumn>
+									<TableHeaderColumn style={{width:'170px'}}>Ratings</TableHeaderColumn>
+									<TableHeaderColumn style={{width:'170px'}}>Language</TableHeaderColumn>
+									<TableHeaderColumn style={{width:'300px'}}></TableHeaderColumn>
+								</tr>
+							</thead>
+							<TableBody
+								showRowHover={false}
+								stripedRows={false}
+								displayRowCheckbox={false}
+								>
+									{ tableElements }
+							</TableBody>
+						</table>
+					</Card>
+				:null }
+			</div>
+		)
+	}
 
 })
 
