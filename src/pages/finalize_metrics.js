@@ -18,15 +18,21 @@ const FinalizeMetrics = React.createClass({
 	getInitialState: function() {
 
 		let analysisId = '';
+		let uniqueId = '';
 
 		if(typeof this.props.params.analysisId != 'undefined'){
 			analysisId = this.props.params.analysisId;
+		}
+
+		if(typeof this.props.params.uniqueId != 'undefined'){
+			uniqueId = this.props.params.uniqueId;
 		}
 
 		return {
 			metrics: [],
 			loaded: false,
 			has_results: true,
+			uniqueId: uniqueId,
 			analysisId: analysisId
 		}
 	},
@@ -78,7 +84,22 @@ const FinalizeMetrics = React.createClass({
 		});
 	},
 	doneMetrics(){
-		console.log('do whatever we need to do to make this be marked as completed.');
+		$.ajax({
+			url: 'http://localhost:5000/v1/complete_metrics/'+this.state.analysisId+'/'+this.state.uniqueId,
+			type: 'POST',
+			//dataType: 'json',
+			// headers: {
+			// 	'Content-Type':'application/json',
+			// },
+			// data: JSON.stringify(metric),
+			success: (data) => {
+				console.log('sent metrics done');
+				console.log(data);
+			},
+			error: function () {
+				console.log('error');
+			}
+		});
 	},
 	render: function(){
 		const tableElements = this.state.metrics.map((metric, x) => {
