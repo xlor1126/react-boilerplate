@@ -117,7 +117,7 @@ let EditNetblocks = React.createClass({
         url: Constants.api_base_url + Constants.api_version + '/nodes/netblocks/' + localStorage.analysis_id + '/' + localStorage.unique_key,
         success: (data) => {
           if(e !== 'auto'){
-          window.location.href= "/#/sanity_check";
+          window.location.href= "/#/nodes";
         }
         else{
 
@@ -143,14 +143,12 @@ let EditNetblocks = React.createClass({
           <table className="table table-bordered" id="mytable" >
             <thead>
             <tr>
-              <TableHeaderColumn><DebounceInput minLenth={3} debounceTimeout={200} hintText="Search Target Name" value={this.state.search_term} onChange={event=>this.handleSearch(event)}/></TableHeaderColumn>
-              <TableHeaderColumn></TableHeaderColumn>
-              <TableHeaderColumn style={{textAlign: 'center'}}></TableHeaderColumn>
-              <TableHeaderColumn ></TableHeaderColumn>
-              <TableHeaderColumn colSpan={2} style={{textAlign: 'center'}}><p>Does the data from this scan look clean enough to use, or should does this scan have significant errors</p></TableHeaderColumn>
-              <TableHeaderColumn><RaisedButton onClick={this.handleTrashed} secondary={true} ><IconDelete  color={Colors.grey50}/></RaisedButton> <RaisedButton onClick={this.handleApproval} primary={true}  ><IconVerified  color={Colors.grey50}/></RaisedButton></TableHeaderColumn>
+              <TableHeaderColumn colSpan={2}><DebounceInput minLenth={3} debounceTimeout={200} hintText="Search Target Name" value={this.state.search_term} onChange={event=>this.handleSearch(event)}/></TableHeaderColumn>
+              <TableHeaderColumn colSpan={4} style={{textAlign: 'center'}}></TableHeaderColumn>
+              <TableHeaderColumn colSpan={2}><RaisedButton onClick={this.handleTrashed} secondary={true} ><IconDelete  color={Colors.grey50}/></RaisedButton> <RaisedButton onClick={this.handleApproval} primary={true}  ><IconVerified  color={Colors.grey50}/></RaisedButton></TableHeaderColumn>
             </tr>
               <tr>
+              <TableHeaderColumn onClick={this.handleSort.bind(null,'netrange')}>Netrange <i className="fa fa-sort" ></i></TableHeaderColumn>
                 <TableHeaderColumn onClick={this.handleSort.bind(null,'analyst_edit_registrant_org')}>Registrant Org <i className="fa fa-sort" ></i></TableHeaderColumn>
                 <TableHeaderColumn onClick={this.handleSort.bind(null,'analyst_edit_registrant_city')}>Registrant City <i className="fa fa-sort" ></i></TableHeaderColumn>
                 <TableHeaderColumn onClick={this.handleSort.bind(null,'analyst_edit_registrant_state')}>Registrant State <i className="fa fa-sort" ></i></TableHeaderColumn>
@@ -172,7 +170,7 @@ let EditNetblocks = React.createClass({
         </Card>
         </div>
         :null  }
-        { !this.has_results ?
+        { !this.state.has_results ?
           <div className="container">
             <p className="error-text">Sorry! There are no netblocks for analysis_id: { localStorage.analysis_id }</p>
           </div>

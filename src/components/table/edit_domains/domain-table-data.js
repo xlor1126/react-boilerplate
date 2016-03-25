@@ -32,6 +32,7 @@ render() {
     let searchTerm = this.props.searchTerm;
     let includeResult = this.props.searchTerm.length === 0 ? true : false;
     if (!includeResult) {
+      domain.domain.includes(searchTerm) ? includeResult = true : false
       domain.registrant_name.includes(searchTerm) ? includeResult = true : false
       domain.analyst_edit_registrant_org.includes(searchTerm) ? includeResult = true : false
       domain.registrant_email.includes(searchTerm) ? includeResult = true : false

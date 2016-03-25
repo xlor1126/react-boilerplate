@@ -41,10 +41,11 @@ componentWillMount() {
 },
 componentDidMount() {
   $.ajax({
-    url: Constants.api_base_url + Constants.api_version + '/nodes',
+    url: Constants.api_base_url + Constants.api_version + '/sanity_check',
     type: 'GET',
     dataType: 'json',
     success: (data) => {
+      console.log(data);
       if(data.length === 0){
         this.setState({
           has_results: false,
@@ -119,22 +120,25 @@ render(){
     let proceed_analysis
     if (!includeResult) {
       analysis.analyzed_entity_name.includes(searchTerm) ? includeResult = true : false
+      analysis.analysis_state_scan_ordered_ts_utc_str.includes(searchTerm) ? includeResult = true : false
+      analysis.analysis_state_lambda_export_files_load_dynamo_complete_ts_utc_str.includes(searchTerm) ? includeResult = true : false
+      analysis.analysis_id.includes(searchTerm) ? includeResult = true : false
     }
-      // if (includeResult && analysis.state_netblocks_review_completed != 'true') {
+    if (includeResult && analysis.state_netblocks_review_completed != 'true') {
     if (includeResult & analysis.analysis_state_opapp_edit_netblocks_review_complete != '1' || analysis.analysis_state_opapp_edit_domainrecords_review_complete !='1') {
-        if(analysis.analysis_state_opapp_edit_netblocks_review_complete === '1') {
-          netblocks_button = <Link to="/edit_netblocks" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Netblocks" className="button-node-completed" default={true}></RaisedButton></Link>
+        if(analysis.analysis_state_opapp_edit_netblocks_sanity_check_review_complete === '1') {
+          netblocks_button = <Link to="/netblock_sanity" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Netblocks" className="button-node-completed" default={true}></RaisedButton></Link>
         }
         else {
-          netblocks_button = <Link to="/edit_netblocks" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Netblocks" disabled={false} secondary={true}></RaisedButton></Link>
+          netblocks_button = <Link to="/netblock_sanity" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Netblocks" disabled={false} secondary={true}></RaisedButton></Link>
         }
-        if(analysis.analysis_state_opapp_edit_domainrecords_review_complete === '1') {
-          domains_button = <Link to="/edit_domains" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Domains" className="button-node-completed"  secondary={true}></RaisedButton></Link>
+        if(analysis.analysis_state_opapp_edit_domainrecords_sanity_check_review_complete === '1') {
+          domains_button = <Link to="/domain_sanity" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Domains" className="button-node-completed"  secondary={true}></RaisedButton></Link>
         }
         else {
-          domains_button = <Link to="/edit_domains" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Domains" disabled={false} secondary={true}></RaisedButton></Link>
+          domains_button = <Link to="/domain_sanity" onClick={this.onClick.bind(this, analysis)}><RaisedButton  label="Domains" disabled={false} secondary={true}></RaisedButton></Link>
         }
-
+      }
 
 
 
@@ -171,8 +175,8 @@ render(){
           </tr>
             <tr className="success">
             <TableHeaderColumn onClick={this.handleSort.bind(null, 'analyzed_entity_name')}>Target <i className="fa fa-sort"></i></TableHeaderColumn>
-            <TableHeaderColumn onClick={this.handleNumberSort.bind(null, 'security_domain_software_patching_completed')}>Scan ordered <i className="fa fa-sort"></i></TableHeaderColumn>
-            <TableHeaderColumn onClick={this.handleNumberSort.bind(null, 'analysis_state_lambda_export_files_load_dynamo_complete_ts_utc_str')}>Date Arrived in Dynamo <i className="fa fa-sort"></i></TableHeaderColumn>
+            <TableHeaderColumn onClick={this.handleSort.bind(null, 'analysis_state_scan_ordered_ts_utc_str')}>Scan ordered <i className="fa fa-sort"></i></TableHeaderColumn>
+            <TableHeaderColumn onClick={this.handleSort.bind(null, 'analysis_state_lambda_export_files_load_dynamo_complete_ts_utc_str')}>Date Arrived in Dynamo <i className="fa fa-sort"></i></TableHeaderColumn>
             <TableHeaderColumn onClick={this.handleNumberSort.bind(null, 'analysis_id')} tooltip='Analysis ID'>Analysis ID <i className="fa fa-sort"></i></TableHeaderColumn>
             <TableHeaderColumn colSpan="4" style={{textAlign: 'center' }} tooltip='Security Domains'>Actions</TableHeaderColumn>
             </tr>

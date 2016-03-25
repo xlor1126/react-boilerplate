@@ -1,3 +1,5 @@
+import Constants from 'constants'
+
 import React from 'react'
 import ReactDom from 'react-dom'
 import createBrowserHistory from 'history/lib/createBrowserHistory'
@@ -162,6 +164,7 @@ setTarget(positionElement, position, e) {
       var input = this.state.isInput
       if(input){
         el = <tr className="domain-row">
+              <td>{this.props.domain.domain}</td>
               <td>{this.props.domain.registrant_name}</td>
               <td><DebounceInput minLenth={3} debounceTimeout={200} onChange={event=>this.handleOrgChange(event)} value={this.props.domain.analyst_edit_registrant_org}/></td>
               <td>{this.props.domain.registrant_email}</td>
@@ -178,6 +181,7 @@ setTarget(positionElement, position, e) {
       }
       else {
         el = <tr className="domain-row">
+          <td>{this.props.domain.domain}</td>
           <td>{this.props.domain.registrant_name}</td>
           <td>{this.props.domain.analyst_edit_registrant_org}</td>
           <td>{this.props.domain.registrant_email}</td>

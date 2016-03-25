@@ -46,6 +46,7 @@ render() {
       netblock.analyst_edit_registrant_state.includes(searchTerm) ? includeResult = true : false
       netblock.analyst_edit_registrant_country.includes(searchTerm) ? includeResult = true : false
       netblock.analyst_edit_include_in_analysis.includes(searchTerm) ? includeResult = true : false
+      netblock.netrange.includes(searchTerm) ? includeResult = true : false
       }
       if (includeResult) {
     return(

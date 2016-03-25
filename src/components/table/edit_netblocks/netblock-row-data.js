@@ -1,3 +1,5 @@
+import Constants from 'constants'
+
 import React from 'react'
 import ReactDom from 'react-dom'
 import createBrowserHistory from 'history/lib/createBrowserHistory'
@@ -92,6 +94,7 @@ let Netblock = React.createClass({
       analyst_edit_registrant_state: this.props.netblock.analyst_edit_registrant_state,
       analyst_edit_registrant_country: this.props.netblock.analyst_edit_registrant_country,
       analyst_edit_include_in_analysis: this.props.netblock.analyst_edit_include_in_analysis,
+      netrange: this.props.netrange,
       start_ip: this.props.netblock.start_ip,
       unique_key: this.props.netblock.unique_key,
       analysis_id: this.props.netblock.analysis_id,
@@ -186,6 +189,7 @@ setTarget(positionElement, position, e) {
       var input = this.state.isInput
       if(input){
         el = <tr className="netblock-row">
+        <td>{this.props.netblock.netrange}</td>
               <td><DebounceInput minLenth={3} debounceTimeout={200} onChange={event=>this.handleOrgChange(event)} value={this.props.netblock.analyst_edit_registrant_org}/></td>
               <td><DebounceInput minLenth={3} debounceTimeout={200} onChange={event=>this.handleCityChange(event)} value={this.props.netblock.analyst_edit_registrant_city}/></td>
               <td><DebounceInput minLenth={3} debounceTimeout={200} onChange={event=>this.handleStateChange(event)} value={this.props.netblock.analyst_edit_registrant_state}/></td>
@@ -222,6 +226,7 @@ setTarget(positionElement, position, e) {
       }
       else {
         el = <tr className="netblock-row">
+        <td>{this.props.netblock.netrange}</td>
           <td>{this.props.netblock.analyst_edit_registrant_org}</td>
           <td>{this.props.netblock.analyst_edit_registrant_city}</td>
           <td>{this.props.netblock.analyst_edit_registrant_state}</td>
